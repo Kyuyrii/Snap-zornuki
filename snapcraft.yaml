@@ -1,0 +1,66 @@
+name: zornuki
+base: core24
+version: '0.2'
+adopt-info: zornuki
+platforms:
+  amd64:
+    build-on: [amd64]
+    build-for: [amd64]
+grade: stable
+confinement: strict
+icon: io.github.kyuyrii.zornuki.svg
+
+apps:
+  zornuki:
+    command-chain: [zordeer-runtime-variables]
+    command: usr/bin/zornuki
+    desktop: usr/share/applications/io.github.kyuyrii.zornuki.desktop
+    common-id: io.github.kyuyrii.zornuki
+    environment:
+      HOME: $SNAP_USER_COMMON
+      QT_QPA_PLATFORMTHEME: xdgdesktopportal
+      PYTHONPATH: $SNAP/kf6/usr/lib/python3/dist-packages
+      LEGENDARY_CONFIG_PATH: $SNAP_USER_COMMON/.config/legendary
+      ZORNUKI_DISABLE_UMU: "1"
+      PROTON_USE_WOW64: "1"
+    extensions: [kde-neon-6]
+    plugs:
+      - network-status
+      - screen-inhibit-control
+      - home
+      - removable-media
+      - mount-observe
+      - joystick
+      - bluez
+      - udisks2
+      - system-observe
+      - hardware-observe
+      - upower-observe
+
+plugs:
+  shared-memory:
+    private: true
+  zordeer-runtime:
+    content: zordeer-runtime
+    interface: content
+    target: $SNAP/zordeer-runtime
+    default-provider: zordeer-runtime
+
+layout:
+  /usr/share/alsa:
+    symlink: $SNAP/kf6/usr/share/alsa
+  /usr/lib/mangohud:
+    symlink: $SNAP/zordeer-runtime/usr/lib/mangohud
+
+parts:
+  zornuki:
+    plugin: make
+    source: https://github.com/Kyuyrii/Zornuki.git
+    source-tag: $SNAPCRAFT_PROJECT_VERSION
+    parse-info: [metainfo/io.github.kyuyrii.zornuki.metainfo.xml]
+    make-parameters: [PREFIX=/usr]
+
+  command-chain:
+    after: [zornuki]
+    plugin: dump
+    source: $CRAFT_PROJECT_DIR/sh
