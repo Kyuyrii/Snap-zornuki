@@ -53,7 +53,21 @@ layout:
     symlink: $SNAP/zordeer-runtime/usr/lib/mangohud
 
 parts:
+  legendary:
+    plugin: nil
+    build-packages: [wget]
+    override-build: |
+      if [ "$CRAFT_ARCH_TRIPLET_BUILD_FOR" = "x86_64-linux-gnu" ]; then
+        wget -O $CRAFT_PART_INSTALL/legendary https://github.com/legendary-gl/legendary/releases/download/0.21.1/legendary_linux_x64
+      elif [ "$CRAFT_ARCH_TRIPLET_BUILD_FOR" = "aarch64-linux-gnu" ]; then
+        wget -O $CRAFT_PART_INSTALL/legendary https://github.com/legendary-gl/legendary/releases/download/0.21.1/legendary_linux_arm64
+      fi
+      chmod +x $CRAFT_PART_INSTALL/legendary
+    organize:
+      legendary: bin/legendary
+
   zornuki:
+    after: [legendary]
     plugin: make
     source: https://github.com/Kyuyrii/Zornuki.git
     source-tag: $SNAPCRAFT_PROJECT_VERSION
