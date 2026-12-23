@@ -1,6 +1,6 @@
 name: zornuki
 base: core24
-version: '0.4'
+version: '0.5'
 adopt-info: zornuki
 platforms:
   amd64:
