@@ -1,11 +1,9 @@
 name: zornuki
 base: core24
-version: '1.5'
+version: '1.6'
 adopt-info: zornuki
 platforms:
   amd64:
-    build-on: [amd64]
-    build-for: [amd64]
 grade: stable
 confinement: strict
 icon: io.github.kyuyrii.zornuki.svg
